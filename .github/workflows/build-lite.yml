@@ -3,7 +3,7 @@ name: Build HyperIsland Lite
 on:
   workflow_dispatch:
   push:
-    branches: [redmi-note12-no-root]
+    branches: [no-root-island-v2]
     paths:
       - "android/lite/**"
       - "android/settings.gradle.kts"
