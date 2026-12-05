@@ -21,10 +21,16 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
       - name: Build debug APK
-        run: ./android/gradlew -p android :lite:assembleDebug
+        run: bash ./android/gradlew -p android :lite:assembleDebug
+      - name: Locate APK
+        run: |
+          APK=$(find .. -path '*/lite/outputs/apk/debug/*.apk' -print -quit)
+          test -n "$APK"
+          mkdir -p android/lite-dist
+          cp "$APK" android/lite-dist/HyperIsland-Lite-debug.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: HyperIsland-Lite-debug
-          path: android/build/lite/outputs/apk/debug/*.apk
+          path: android/lite-dist/HyperIsland-Lite-debug.apk
           if-no-files-found: error
